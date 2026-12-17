@@ -44,10 +44,8 @@ const (
 var _ = Describe("Release Webhook", Ordered, func() {
 	BeforeAll(func() {
 		existingSecret := &corev1.Secret{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      existingSecretName,
-				Namespace: reconcilers.HelmChartNamespace,
-			},
+			Name:      existingSecretName,
+			Namespace: reconcilers.HelmChartNamespace,
 			Data: map[string][]byte{
 				"values.yaml": []byte("foo: bar"), // nolint:goconst
 			},
@@ -58,10 +56,8 @@ var _ = Describe("Release Webhook", Ordered, func() {
 	Context("When creating Release under Validating Webhook", func() {
 		It("Should be denied if registry is not specified", func() {
 			release := &lifecyclev1alpha1.Release{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      testReleaseName,
-					Namespace: testNamespace,
-				},
+				Name:      testReleaseName,
+				Namespace: testNamespace,
 			}
 
 			err := k8sClient.Create(ctx, release)
@@ -71,10 +67,8 @@ var _ = Describe("Release Webhook", Ordered, func() {
 
 		It("Should be denied if release version is not specified", func() {
 			release := &lifecyclev1alpha1.Release{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      testReleaseName,
-					Namespace: testNamespace,
-				},
+				Name:      testReleaseName,
+				Namespace: testNamespace,
 				Spec: lifecyclev1alpha1.ReleaseSpec{
 					Registry: testRegistry,
 				},
@@ -87,10 +81,8 @@ var _ = Describe("Release Webhook", Ordered, func() {
 
 		It("Should be denied if release version is not in semantic format", func() {
 			release := &lifecyclev1alpha1.Release{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      testReleaseName,
-					Namespace: testNamespace,
-				},
+				Name:      testReleaseName,
+				Namespace: testNamespace,
 				Spec: lifecyclev1alpha1.ReleaseSpec{
 					Registry: testRegistry,
 					Version:  "v1",
@@ -104,10 +96,8 @@ var _ = Describe("Release Webhook", Ordered, func() {
 
 		It("Should be denied if ComponentConfig references a missing secret", func() {
 			release := &lifecyclev1alpha1.Release{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      testReleaseName,
-					Namespace: testNamespace,
-				},
+				Name:      testReleaseName,
+				Namespace: testNamespace,
 				Spec: lifecyclev1alpha1.ReleaseSpec{
 					Registry: testRegistry,
 					Version:  testReleaseVersion,
@@ -134,10 +124,8 @@ var _ = Describe("Release Webhook", Ordered, func() {
 
 		It("Should be denied if ComponentConfig references a missing secret key", func() {
 			release := &lifecyclev1alpha1.Release{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      testReleaseName,
-					Namespace: testNamespace,
-				},
+				Name:      testReleaseName,
+				Namespace: testNamespace,
 				Spec: lifecyclev1alpha1.ReleaseSpec{
 					Registry: testRegistry,
 					Version:  testReleaseVersion,
@@ -164,10 +152,8 @@ var _ = Describe("Release Webhook", Ordered, func() {
 
 		It("Should admit if all fields are defined correctly", func() {
 			release := &lifecyclev1alpha1.Release{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      testReleaseName,
-					Namespace: testNamespace,
-				},
+				Name:      testReleaseName,
+				Namespace: testNamespace,
 				Spec: lifecyclev1alpha1.ReleaseSpec{
 					Registry: testRegistry,
 					Version:  testReleaseVersion,
@@ -192,10 +178,8 @@ var _ = Describe("Release Webhook", Ordered, func() {
 
 		It("Should be denied if release already exists", func() {
 			release := &lifecyclev1alpha1.Release{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      "release2",
-					Namespace: testNamespace,
-				},
+				Name:      "release2",
+				Namespace: testNamespace,
 				Spec: lifecyclev1alpha1.ReleaseSpec{
 					Registry: testRegistry,
 					Version:  testReleaseVersion,
@@ -356,10 +340,8 @@ var _ = Describe("Release Webhook", Ordered, func() {
 
 	Context("When deleting Release under Validating Webhook", Ordered, func() {
 		release := &lifecyclev1alpha1.Release{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      testReleaseName,
-				Namespace: testNamespace,
-			},
+			Name:      testReleaseName,
+			Namespace: testNamespace,
 			Spec: lifecyclev1alpha1.ReleaseSpec{
 				Registry: testRegistry,
 				Version:  "1.0.0",

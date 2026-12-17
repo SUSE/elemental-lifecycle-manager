@@ -291,17 +291,13 @@ func (r *HelmReconciler) buildHelmChart(chartConfig *upgrade.HelmChartConfig, ta
 	backoffLimit := int32(6)
 
 	helmChart := &helmv1.HelmChart{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "helm.cattle.io/v1",
-			Kind:       "HelmChart",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      name,
-			Namespace: HelmChartNamespace,
-			Labels: map[string]string{
-				lifecyclev1alpha1.ReleaseNameLabel:    r.releaseName,
-				lifecyclev1alpha1.ReleaseVersionLabel: lifecyclev1alpha1.SanitizeVersion(r.releaseVersion),
-			},
+		APIVersion: "helm.cattle.io/v1",
+		Kind:       "HelmChart",
+		Name:       name,
+		Namespace:  HelmChartNamespace,
+		Labels: map[string]string{
+			lifecyclev1alpha1.ReleaseNameLabel:    r.releaseName,
+			lifecyclev1alpha1.ReleaseVersionLabel: lifecyclev1alpha1.SanitizeVersion(r.releaseVersion),
 		},
 		Spec: helmv1.HelmChartSpec{
 			Version:         chart.Version,
