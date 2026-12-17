@@ -34,7 +34,6 @@ import (
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -176,10 +175,8 @@ var _ = Describe("HelmReconciler", func() {
 				)
 				BeforeEach(func() {
 					valuesSecret := &corev1.Secret{
-						ObjectMeta: metav1.ObjectMeta{
-							Name:      valueSecretName,
-							Namespace: reconcilers.HelmChartNamespace,
-						},
+						Name:      valueSecretName,
+						Namespace: reconcilers.HelmChartNamespace,
 						Data: map[string][]byte{
 							secretValue1: []byte("foo: bar"),
 							secretValue2: []byte("bar: baz"),

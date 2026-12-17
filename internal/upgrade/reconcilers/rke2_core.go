@@ -36,7 +36,6 @@ import (
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/apimachinery/pkg/util/wait"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -185,15 +184,13 @@ func (h *RKE2PackagedComponentsHandler) ReconcileAvailability(ctx context.Contex
 
 func (h *RKE2PackagedComponentsHandler) blankSnapshot(config *upgrade.Config) *corev1.ConfigMap {
 	return &corev1.ConfigMap{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "rke2-packaged-components-snapshot",
-			Namespace: config.ReleaseNamespacedName.Namespace,
-			Labels: map[string]string{
-				lifecyclev1alpha1.ReleaseNameLabel:    config.ReleaseNamespacedName.Name,
-				lifecyclev1alpha1.ReleaseVersionLabel: lifecyclev1alpha1.SanitizeVersion(config.ReleaseVersion),
-			},
-			Annotations: map[string]string{},
+		Name:      "rke2-packaged-components-snapshot",
+		Namespace: config.ReleaseNamespacedName.Namespace,
+		Labels: map[string]string{
+			lifecyclev1alpha1.ReleaseNameLabel:    config.ReleaseNamespacedName.Name,
+			lifecyclev1alpha1.ReleaseVersionLabel: lifecyclev1alpha1.SanitizeVersion(config.ReleaseVersion),
 		},
+		Annotations: map[string]string{},
 	}
 }
 

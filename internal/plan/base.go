@@ -18,7 +18,6 @@ limitations under the License.
 package plan
 
 import (
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
 
 	upgradecattlev1 "github.com/rancher/system-upgrade-controller/pkg/apis/upgrade.cattle.io/v1"
@@ -40,14 +39,10 @@ func basePlan(name string, drain bool) *upgradecattlev1.Plan {
 	)
 
 	plan := &upgradecattlev1.Plan{
-		TypeMeta: metav1.TypeMeta{
-			Kind:       kind,
-			APIVersion: apiVersion,
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      name,
-			Namespace: Namespace,
-		},
+		Kind:       kind,
+		APIVersion: apiVersion,
+		Name:       name,
+		Namespace:  Namespace,
 		Spec: upgradecattlev1.PlanSpec{
 			ServiceAccountName: serviceAccountName,
 		},

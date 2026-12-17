@@ -24,7 +24,6 @@ import (
 
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
@@ -93,10 +92,8 @@ func (c *ManifestCache) set(ctx context.Context, namespace, key, value string) e
 
 	if apierrors.IsNotFound(err) {
 		configMap = &corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      manifestCacheConfigMapName,
-				Namespace: namespace,
-			},
+			Name:      manifestCacheConfigMapName,
+			Namespace: namespace,
 			Data: map[string]string{
 				key: value,
 			},

@@ -105,10 +105,8 @@ func WithVersion(version string) NodeOpts {
 // NewTestNode creates a test Kubernetes node.
 func NewTestNode(name string, isControlPlane bool, opts ...NodeOpts) *corev1.Node {
 	node := &corev1.Node{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   name,
-			Labels: map[string]string{},
-		},
+		Name:   name,
+		Labels: map[string]string{},
 		Status: corev1.NodeStatus{
 			Conditions: []corev1.NodeCondition{
 				{
@@ -135,10 +133,8 @@ func NewTestNode(name string, isControlPlane bool, opts ...NodeOpts) *corev1.Nod
 // NewTestSUCPlan creates a test System Upgrade Controller Plan.
 func NewTestSUCPlan(name, namespace string) *upgradecattlev1.Plan {
 	return &upgradecattlev1.Plan{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      name,
-			Namespace: namespace,
-		},
+		Name:      name,
+		Namespace: namespace,
 		Spec: upgradecattlev1.PlanSpec{
 			NodeSelector: &metav1.LabelSelector{
 				MatchLabels: map[string]string{},
@@ -151,11 +147,9 @@ func NewTestSUCPlan(name, namespace string) *upgradecattlev1.Plan {
 // NewTestJob creates a test Kubernetes Job.
 func NewTestJob(name, namespace string, complete bool) *batchv1.Job {
 	job := &batchv1.Job{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      name,
-			Namespace: namespace,
-		},
-		Spec: batchv1.JobSpec{},
+		Name:      name,
+		Namespace: namespace,
+		Spec:      batchv1.JobSpec{},
 		Status: batchv1.JobStatus{
 			Conditions: []batchv1.JobCondition{},
 		},
@@ -182,12 +176,10 @@ func NewTestJobWithCompletionTime(name, namespace string, completionTime time.Ti
 // NewTestHelmChartCR creates a test Helm Controller HelmChart CR.
 func NewTestHelmChartCR(name, namespace, version string) *helmv1.HelmChart {
 	return &helmv1.HelmChart{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      name,
-			Namespace: namespace,
-			Annotations: map[string]string{
-				"helm.cattle.io/chart-url": "https://example.com/charts",
-			},
+		Name:      name,
+		Namespace: namespace,
+		Annotations: map[string]string{
+			"helm.cattle.io/chart-url": "https://example.com/charts",
 		},
 		Spec: helmv1.HelmChartSpec{
 			Chart:   name,

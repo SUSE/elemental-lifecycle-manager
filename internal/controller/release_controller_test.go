@@ -88,7 +88,7 @@ var _ = Describe("Release Controller", func() {
 
 		addUnknownFields := func(ctx context.Context, nn types.NamespacedName) {
 			patch := []byte(`{"spec":{"unsupportedField":"x","componentConfiguration":{"helm":[{"chart":"foo","unsupportedChartField":true}]}}}`)
-			release := &lifecyclev1alpha1.Release{ObjectMeta: metav1.ObjectMeta{Name: nn.Name, Namespace: nn.Namespace}}
+			release := &lifecyclev1alpha1.Release{Name: nn.Name, Namespace: nn.Namespace}
 			Expect(k8sClient.Patch(ctx, release, client.RawPatch(types.MergePatchType, patch))).To(Succeed())
 
 			release.Status.ObservedGeneration = release.Generation
@@ -104,10 +104,8 @@ var _ = Describe("Release Controller", func() {
 			}
 
 			defaultRelease = &lifecyclev1alpha1.Release{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      resourceName,
-					Namespace: defaultNamespace,
-				},
+				Name:      resourceName,
+				Namespace: defaultNamespace,
 				Spec: lifecyclev1alpha1.ReleaseSpec{
 					Version:  "0.0.0",
 					Registry: fooBarRegistry,
@@ -190,7 +188,7 @@ components:
 
 				By("ensuring the elemental-system namespace exists")
 				namespace := &corev1.Namespace{
-					ObjectMeta: metav1.ObjectMeta{Name: elementalSystemNS},
+					Name: elementalSystemNS,
 				}
 				if err := k8sClient.Get(lcmCtx, types.NamespacedName{Name: elementalSystemNS}, &corev1.Namespace{}); err != nil && errors.IsNotFound(err) {
 					Expect(k8sClient.Create(lcmCtx, namespace)).To(Succeed())
@@ -198,10 +196,8 @@ components:
 
 				By("creating the Release resource for the LCM failure scenario")
 				lcmRelease = &lifecyclev1alpha1.Release{
-					ObjectMeta: metav1.ObjectMeta{
-						Name:      lcmResourceName,
-						Namespace: elementalSystemNS,
-					},
+					Name:      lcmResourceName,
+					Namespace: elementalSystemNS,
 					Spec: lifecyclev1alpha1.ReleaseSpec{
 						Version:  "0.2.1",
 						Registry: fooBarRegistry,
@@ -298,7 +294,7 @@ components:
 
 				By("creating a Release whose LCMUpgraded condition is already True")
 				release := &lifecyclev1alpha1.Release{
-					ObjectMeta: metav1.ObjectMeta{Name: releaseName, Namespace: defaultNamespace},
+					Name: releaseName, Namespace: defaultNamespace,
 					Spec: lifecyclev1alpha1.ReleaseSpec{
 						Version:      releaseVersion,
 						Registry:     fooBarRegistry,
@@ -455,8 +451,8 @@ components:
 
 			BeforeEach(func() {
 				release := &lifecyclev1alpha1.Release{
-					ObjectMeta: metav1.ObjectMeta{Name: takeoverNN.Name, Namespace: takeoverNN.Namespace},
-					Spec:       lifecyclev1alpha1.ReleaseSpec{Version: releaseVersion, Registry: fooBarRegistry},
+					Name: takeoverNN.Name, Namespace: takeoverNN.Namespace,
+					Spec: lifecyclev1alpha1.ReleaseSpec{Version: releaseVersion, Registry: fooBarRegistry},
 				}
 				Expect(k8sClient.Create(takeoverCtx, release)).To(Succeed())
 
