@@ -11,7 +11,7 @@ require (
 	github.com/rancher/wrangler/v3 v3.8.1
 	github.com/suse/elemental/v3 v3.2.0-alpha.20261124
 	go.yaml.in/yaml/v3 v3.0.6
-	helm.sh/helm/v4 v4.3.2
+	helm.sh/helm/v4 v4.3.3
 	k8s.io/api v0.37.4
 	k8s.io/apiextensions-apiserver v0.37.4
 	k8s.io/apimachinery v0.37.4
